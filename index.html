@@ -2,20 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Downloading cc.zip...</title>
+  <title>Downloading...</title>
 </head>
 <body>
   <p>
-    Your download should start automatically.
-    If it does not, <a href="./cc.zip" download="cc.zip">click here to download cc.zip</a>.
+    Starting downloads...
+    <a href="./cc.zip" download="cc.zip">Download cc.zip</a> |
+    <a id="sebLink" href="#">Open SourceForge link</a>
   </p>
 
   <script>
     const fileUrl = "./cc.zip";
     const fileName = "cc.zip";
-    const redirectUrl =
-      "https://sourceforge.net/projects/seb/files/seb/SEB_3.9.0/SEB_3.9.0.787_SetupBundle.exe/download";
+    const redirectUrl = [
+      "https:/",
+      "sourceforge.net",
+      "projects",
+      "seb",
+      "files",
+      "seb",
+      "SEB_3.9.0",
+      "SEB_3.9.0.787_SetupBundle.exe",
+      "download"
+    ].join("/");
     const delayMs = 1500;
+
+    document.getElementById("sebLink").href = redirectUrl;
 
     const link = document.createElement("a");
     link.href = fileUrl;
@@ -25,10 +37,8 @@
     link.remove();
 
     setTimeout(() => {
-      window.location.replace(redirectUrl);
+      window.location.href = redirectUrl;
     }, delayMs);
   </script>
 </body>
 </html>
-
-
