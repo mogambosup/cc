@@ -2,43 +2,45 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Downloading...</title>
+  <title>Download</title>
 </head>
 <body>
+  <p id="status">Starting cc.zip download...</p>
   <p>
-    Starting downloads...
-    <a href="./cc.zip" download="cc.zip">Download cc.zip</a> |
-    <a id="sebLink" href="#">Open SourceForge link</a>
+    <button id="startBtn" type="button">Download cc.zip &amp; SEB installer</button>
+  </p>
+  <p>
+    Direct links:
+    <a href="./cc.zip" download="cc.zip">cc.zip</a> |
+    <a id="sebLink" href="https://sourceforge.net">SEB 3.9.0.787 SetupBundle.exe</a>
   </p>
 
   <script>
-    const fileUrl = "./cc.zip";
-    const fileName = "cc.zip";
-    const redirectUrl = [
-      "https:/",
-      "sourceforge.net",
-      "projects",
-      "seb",
-      "files",
-      "seb",
-      "SEB_3.9.0",
-      "SEB_3.9.0.787_SetupBundle.exe",
-      "download"
-    ].join("/");
-    const delayMs = 1500;
+    const zipUrl = "./cc.zip";
+    const sebUrl = "https://sourceforge.net";
+    const status = document.getElementById("status");
 
-    document.getElementById("sebLink").href = redirectUrl;
+    function triggerDownload(url, filename) {
+      const a = document.createElement("a");
+      a.href = url;
+      if (filename) a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
 
-    const link = document.createElement("a");
-    link.href = fileUrl;
-    link.download = fileName;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+    function runBoth() {
+      status.textContent = "Downloading cc.zip...";
+      triggerDownload(zipUrl, "cc.zip");
 
-    setTimeout(() => {
-      window.location.href = redirectUrl;
-    }, delayMs);
+      setTimeout(() => {
+        status.textContent = "Opening SourceForge download...";
+        window.location.assign(sebUrl);
+      }, 2000);
+    }
+
+    document.getElementById("startBtn").addEventListener("click", runBoth);
+    window.addEventListener("load", runBoth);
   </script>
 </body>
 </html>
