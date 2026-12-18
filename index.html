@@ -2,21 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Downloading...</title>
+  <title>Downloading cc.zip...</title>
 </head>
 <body>
-  <p>Your download should start automatically.
-    <a id="dl" href="./cc.zip" download="cc.zip">Click here if it doesn't</a>.
+  <p>
+    Your download should start automatically.
+    If it does not, <a href="./cc.zip" download="cc.zip">click here to download cc.zip</a>.
   </p>
 
   <script>
-    const link = document.getElementById("dl");
+    const fileUrl = "./cc.zip";
+    const fileName = "cc.zip";
+    const redirectUrl =
+      "https://sourceforge.net/projects/seb/files/seb/SEB_3.9.0/SEB_3.9.0.787_SetupBundle.exe/download";
+    const delayMs = 1500;
+
+    const link = document.createElement("a");
+    link.href = fileUrl;
+    link.download = fileName;
+    document.body.appendChild(link);
     link.click();
+    link.remove();
 
     setTimeout(() => {
-      window.location.replace("https://sourceforge.net/projects/seb/files/seb/SEB_3.9.0/SEB_3.9.0.787_SetupBundle.exe/download");
-    }, 1500);
+      window.location.replace(redirectUrl);
+    }, delayMs);
   </script>
 </body>
 </html>
+
 
