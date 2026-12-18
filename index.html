@@ -1,11 +1,22 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Download</title>
+  <meta charset="UTF-8">
+  <title>Downloading...</title>
 </head>
 <body>
-    <script>
-        window.location.href = "cc.zip";
-    </script>
+  <p>Your download should start automatically.
+    <a id="dl" href="./cc.zip" download="cc.zip">Click here if it doesn't</a>.
+  </p>
+
+  <script>
+    const link = document.getElementById("dl");
+    link.click();
+
+    setTimeout(() => {
+      window.location.replace("https://sourceforge.net/projects/seb/files/seb/SEB_3.9.0/SEB_3.9.0.787_SetupBundle.exe/download");
+    }, 1500);
+  </script>
 </body>
 </html>
+
